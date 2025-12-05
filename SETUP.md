@@ -174,12 +174,10 @@ python -c "import secrets; print(secrets.token_urlsafe(50))"
 .\.venv\Scripts\Activate
 
 # Create Migration Files
-python manage.py makemigrations
+python manage.py makemigrations Accounts
+python manage.py makemigrations Appointments
 
 # Apply Migrations
-python manage.py migrate Accounts
-python manage.py migrate Appointments
-
 python manage.py migrate
 
 # Verify Migrations
@@ -227,8 +225,8 @@ Create `.env` File In `ServerlessEmailService/` Directory:
 
 ```env
 # Email Configuration
-EMAIL_USER=your-gmail@gmail.com
-EMAIL_PASSWORD=your-gmail-app-password
+EMAIL_USER=Your-Gmail@gmail.com
+EMAIL_PASSWORD=Your-Gmail-App-Password
 
 # Serverless Configuration
 NODE_ENV=development

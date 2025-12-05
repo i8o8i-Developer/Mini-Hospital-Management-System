@@ -180,14 +180,14 @@ pip install -r Requirements.txt
 
 > 🔧 Create `.env` file in project root:
    ```env
-   SECRET_KEY=your-secret-key-here
+   SECRET_KEY=Your-Secret-Key-Here
    DEBUG=True
    ALLOWED_HOSTS=localhost,127.0.0.1
 
    # Database
    DB_NAME=hospital_management
    DB_USER=postgres
-   DB_PASSWORD=your-postgres-password
+   DB_PASSWORD=Your-Postgres-Password
    DB_HOST=localhost
    DB_PORT=5432
 
@@ -195,14 +195,15 @@ pip install -r Requirements.txt
    SERVERLESS_EMAIL_ENDPOINT=http://localhost:3000/dev/send-email
 
    # Google Calendar
-   GOOGLE_CLIENT_ID=your-google-client-id
-   GOOGLE_CLIENT_SECRET=your-google-client-secret
+   GOOGLE_CLIENT_ID=Your-Google-Client-Id
+   GOOGLE_CLIENT_SECRET=Your-Google-Client-Secret
    GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google/callback/
    ```
 
 #### 5️⃣ Run Migrations
 ```bash
-python manage.py makemigrations
+python manage.py makemigrations Accounts
+python manage.py makemigrations Appointments
 python manage.py migrate
 ```
 
