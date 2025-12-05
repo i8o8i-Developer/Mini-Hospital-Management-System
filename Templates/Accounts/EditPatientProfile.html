@@ -1,0 +1,48 @@
+{% extends 'Base.html' %}
+
+{% block title %}Edit Profile - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-pencil"></i> Edit Patient Profile</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Date Of Birth</label>
+                        {{ form.DateOfBirth }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Gender</label>
+                        {{ form.Gender }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Address</label>
+                        {{ form.Address }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Emergency Contact</label>
+                        {{ form.EmergencyContact }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Medical History</label>
+                        {{ form.MedicalHistory }}
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Save Changes
+                        </button>
+                        <a href="{% url 'patient_dashboard' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'Base.html' %}
+
+{% block title %}Dr. {{ doctor.get_full_name }} - Available Slots{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2><i class="bi bi-person-badge"></i> Dr. {{ doctor.get_full_name|default:doctor.username }}</h2>
+                        <p class="text-muted mb-0">{{ doctor.doctor_profile.Specialization }}</p>
+                    </div>
+                    <a href="{% url 'view_available_doctors' %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Back
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Doctor Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Specialization:</strong> {{ doctor.doctor_profile.Specialization }}</p>
+                <p><strong>Experience:</strong> {{ doctor.doctor_profile.YearsOfExperience }} Years</p>
+                <p><strong>Qualification:</strong> {{ doctor.doctor_profile.Qualification }}</p>
+                <p><strong>Consultation Fee:</strong> ₹{{ doctor.doctor_profile.ConsultationFee }}</p>
+                {% if doctor.doctor_profile.Bio %}
+                    <hr>
+                    <p class="text-muted small">{{ doctor.doctor_profile.Bio }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-calendar-check"></i> Available Time Slots</h5>
+            </div>
+            <div class="card-body">
+                {% if available_slots %}
+                    <div class="row">
+                        {% for slot in available_slots %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card border-success">
+                                <div class="card-body">
+                                    <h6 class="card-title">
+                                        <i class="bi bi-calendar-event"></i> {{ slot.Date }}
+                                    </h6>
+                                    <p class="card-text">
+                                        <i class="bi bi-clock"></i> {{ slot.StartTime|time:"h:i A" }} - {{ slot.EndTime|time:"h:i A" }}
+                                    </p>
+                                    <a href="{% url 'book_appointment' slot.id %}" class="btn btn-success btn-sm w-100">
+                                        <i class="bi bi-check-circle"></i> Book This Slot
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-info text-center">
+                        <i class="bi bi-info-circle"></i> No Available Slots For This Doctor At The Moment.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

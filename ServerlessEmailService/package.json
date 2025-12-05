@@ -1,0 +1,27 @@
+{
+  "name": "hospital-email-service",
+  "version": "1.0.0",
+  "description": "Serverless Email Notification System For Hospital Management",
+  "main": "Handler.js",
+  "scripts": {
+    "start": "serverless offline",
+    "deploy": "serverless deploy"
+  },
+  "keywords": [
+    "serverless",
+    "email",
+    "notification",
+    "hospital"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "nodemailer": "^6.9.7"
+  },
+  "devDependencies": {
+    "serverless": "^3.38.0",
+    "serverless-dotenv-plugin": "^6.0.0",
+    "serverless-offline": "^13.3.0"
+  }
+}

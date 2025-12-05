@@ -1,0 +1,115 @@
+{% extends 'Base.html' %}
+
+{% block title %}Patient Dashboard - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h2><i class="bi bi-person"></i> Welcome, {{ patient_profile.User.get_full_name|default:patient_profile.User.username }}!</h2>
+                <p class="mb-0">Patient Dashboard</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Quick Actions -->
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-lightning-charge"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'view_available_doctors' %}" class="btn btn-success w-100 mb-3">
+                    <i class="bi bi-person-badge"></i> Find Doctors
+                </a>
+                <a href="{% url 'edit_patient_profile' %}" class="btn btn-outline-success w-100">
+                    <i class="bi bi-pencil"></i> Edit Profile
+                </a>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-person-circle"></i> Profile Info</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Email:</strong> {{ patient_profile.User.Email }}</p>
+                <p><strong>Phone:</strong> {{ patient_profile.User.PhoneNumber|default:"Not Provided" }}</p>
+                {% if patient_profile.DateOfBirth %}
+                    <p><strong>Date Of Birth:</strong> {{ patient_profile.DateOfBirth }}</p>
+                {% endif %}
+                {% if patient_profile.Gender %}
+                    <p><strong>Gender:</strong> {{ patient_profile.get_Gender_display }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointments -->
+    <div class="col-md-8 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-calendar2-event"></i> My Appointments</h5>
+            </div>
+            <div class="card-body">
+                {% if appointments %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Doctor</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for appointment in appointments %}
+                                <tr>
+                                    <td>Dr. {{ appointment.Doctor.get_full_name|default:appointment.Doctor.username }}</td>
+                                    <td>{{ appointment.Date }}</td>
+                                    <td>{{ appointment.TimeSlot.StartTime|time:"h:i A" }} - {{ appointment.TimeSlot.EndTime|time:"h:i A" }}</td>
+                                    <td>
+                                        {% if appointment.Status == 'CONFIRMED' %}
+                                            <span class="badge bg-success">{{ appointment.Status }}</span>
+                                        {% elif appointment.Status == 'CANCELLED' %}
+                                            <span class="badge bg-danger">{{ appointment.Status }}</span>
+                                        {% elif appointment.Status == 'COMPLETED' %}
+                                            <span class="badge bg-info">{{ appointment.Status }}</span>
+                                        {% else %}
+                                            <span class="badge bg-warning">{{ appointment.Status }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'appointment_details' appointment.id %}" class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-eye"></i> View
+                                        </a>
+                                        {% if appointment.Status == 'CONFIRMED' %}
+                                            <a href="{% url 'cancel_appointment' appointment.id %}" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-x-circle"></i> Cancel
+                                            </a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-calendar-x" style="font-size: 4rem; color: #ccc;"></i>
+                        <p class="text-muted mt-3">No Appointments Yet.</p>
+                        <a href="{% url 'view_available_doctors' %}" class="btn btn-success">
+                            <i class="bi bi-calendar-plus"></i> Book Your First Appointment
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

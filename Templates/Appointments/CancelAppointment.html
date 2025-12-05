@@ -1,0 +1,39 @@
+{% extends 'Base.html' %}
+
+{% block title %}Cancel Appointment - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-x-circle"></i> Cancel Appointment</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i> Are You Sure You Want To Cancel This Appointment?
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <p><strong>Doctor:</strong> Dr. {{ appointment.Doctor.get_full_name|default:appointment.Doctor.username }}</p>
+                        <p><strong>Patient:</strong> {{ appointment.Patient.get_full_name|default:appointment.Patient.username }}</p>
+                        <p><strong>Date:</strong> {{ appointment.Date }}</p>
+                        <p class="mb-0"><strong>Time:</strong> {{ appointment.TimeSlot.StartTime|time:"h:i A" }} - {{ appointment.TimeSlot.EndTime|time:"h:i A" }}</p>
+                    </div>
+                </div>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-x-circle"></i> Confirm Cancellation
+                        </button>
+                        <a href="{% url 'appointment_details' appointment.id %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Go Back
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

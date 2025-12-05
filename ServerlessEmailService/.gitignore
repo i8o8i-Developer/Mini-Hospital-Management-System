@@ -1,0 +1,14 @@
+# Node Modules
+node_modules/
+.serverless/
+
+# Environment Variables
+.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

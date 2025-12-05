@@ -1,0 +1,14 @@
+# Django and core dependencies
+Django
+psycopg2-binary
+djangorestframework
+python-decouple
+
+# Google API dependencies
+google-auth
+google-auth-oauthlib
+google-auth-httplib2
+google-api-python-client
+
+# HTTP requests
+requests
